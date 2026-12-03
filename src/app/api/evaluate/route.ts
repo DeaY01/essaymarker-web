@@ -202,7 +202,10 @@ export async function POST(request: Request) {
     if (NoObjectGeneratedError.isInstance(error)) {
       console.error(
         "The AI response did not match the required schema:",
-        error.cause ?? error,
+        {
+          errorName: error.name,
+          causeName: error.cause instanceof Error ? error.cause.name : undefined,
+        },
       );
       return errorResponse(
         "The examiner returned an unreadable result. Please try again.",
@@ -210,7 +213,9 @@ export async function POST(request: Request) {
       );
     }
 
-    console.error("Failed to evaluate essay:", error);
+    console.error("Failed to evaluate essay:", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
     return errorResponse("Essay marking failed. Please try again.", 502);
   }
 }
