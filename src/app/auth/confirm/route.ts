@@ -19,6 +19,8 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get('code');
   const tokenHash = searchParams.get('token_hash');
   const type = searchParams.get('type') as EmailOtpType | null;
+  const isSignupConfirmation =
+    searchParams.get('flow') === 'signup_confirmation' || type === 'signup';
 
   const supabase = await createSupabaseServerClient();
 
@@ -38,7 +40,9 @@ export async function GET(request: NextRequest) {
       const { data, error } = await supabase.auth.getUser();
       if (error) console.error('Could not read confirmed user after auth link:', error.message);
       if (data.user) await sendWelcomeEmailIfConfirmed(data.user);
-      return NextResponse.redirect(new URL(next, request.url));
+      return NextResponse.redirect(
+        new URL(isSignupConfirmation ? '/email-confirmed' : next, request.url),
+      );
     }
   }
 

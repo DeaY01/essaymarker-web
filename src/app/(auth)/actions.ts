@@ -93,7 +93,7 @@ export async function signUp(_previous: AuthFormState, formData: FormData): Prom
         full_name: parsed.data.fullName,
         ...(referralCode ? { referral_code: referralCode } : {}),
       },
-      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
+      emailRedirectTo: `${origin}/auth/confirm?flow=signup_confirmation&next=${encodeURIComponent(next)}`,
     },
   });
 

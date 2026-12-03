@@ -2,10 +2,10 @@
 // The database functions in supabase/migrations enforce the same numbers.
 
 /** Units given to every new account. */
-export const FREE_UNITS = 5;
+export const FREE_UNITS = 2;
 
 /** The pack students buy through Paystack. One unit marks one essay. */
-export const UNIT_PACK = { units: 60, priceNaira: 3_000 } as const;
+export const UNIT_PACK = { units: 40, priceNaira: 3_000 } as const;
 
 /** Share of each referred purchase paid to the referrer. */
 export const COMMISSION_RATE = 0.1;
