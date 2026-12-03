@@ -1815,6 +1815,22 @@ textarea {
   color: var(--brand);
 }
 
+.email-confirmed-icon {
+  border: 1px solid var(--accent-ring);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.email-confirmed-action {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.email-confirmed-action .button {
+  width: 100%;
+  justify-content: center;
+}
+
 .auth-success h2 {
   font-size: 18px;
   font-weight: 650;

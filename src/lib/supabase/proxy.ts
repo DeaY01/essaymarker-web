@@ -13,7 +13,7 @@ import { getSupabaseConfig } from '@/lib/supabase/config';
 const GUEST_ONLY_PATHS = ['/sign-in', '/sign-up'];
 
 /** Pages anyone may open. Everything else requires a signed-in user. */
-const PUBLIC_PATHS = [...GUEST_ONLY_PATHS, '/forgot-password', '/reset-password'];
+const PUBLIC_PATHS = [...GUEST_ONLY_PATHS, '/email-confirmed', '/forgot-password', '/reset-password'];
 const PUBLIC_PREFIXES = ['/auth/'];
 
 function isPublicPath(pathname: string): boolean {

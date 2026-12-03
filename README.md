@@ -87,6 +87,10 @@ Email confirmation is controlled in **Authentication → Providers → Email**.
 With it on, new users get a confirmation link; with it off, they are signed in
 immediately after sign-up.
 
+After a valid sign-up confirmation link, users see `/email-confirmed` and
+explicitly continue to sign in. The confirmation page signs out the temporary
+verification session before opening `/sign-in`.
+
 **Welcome email:** set `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (a sender verified
 in Brevo), and optionally `BREVO_SENDER_NAME`. Set
 `NEXT_PUBLIC_SITE_URL=https://essay.olearn.com.ng` so the dashboard link points
@@ -139,12 +143,14 @@ Or with the Supabase CLI: `supabase db push`.
 
 ## Units and payments (Paystack)
 
-Every new account gets **5 free units**; marking one essay uses 1 unit. Units
+Every new account gets **2 free units**; marking one essay uses 1 unit. Apply
+`supabase/migrations/20261203000000_adjust_free_units.sql` so the database
+grants two units to future accounts. Existing balances are not changed. Units
 are reserved before the AI call and refunded automatically if marking fails.
 Balances live in `public.profiles` and only the server (service role) can
 change them.
 
-Students buy **60 units for ₦3,000** through Paystack:
+Students buy **40 units for ₦3,000** through Paystack:
 
 1. **Buy units** (header, marking page, My essays, or the locked Past
    questions page) calls
